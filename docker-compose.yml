@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  nino_cordova_container_1:
+    image: alpine:latest
+    container_name: nino_cordova_container_1
+    command: sh -c "touch /data/archivo_container_1.txt && tail -f /dev/null"
+    networks:
+      - nino_cordova_1
+    volumes:
+      - nino_cordova_volumen:/data
+
+  nino_cordova_container_2:
+    image: alpine:latest
+    container_name: nino_cordova_container_2
+    command: sh -c "touch /data/archivo_container_2.txt && tail -f /dev/null"
+    networks:
+      - nino_cordova_1
+      - nino_cordova_2
+    volumes:
+      - nino_cordova_volumen:/data
+
+  nino_cordova_container_3:
+    image: alpine:latest
+    container_name: nino_cordova_container_3
+    command: sh -c "touch /data/archivo_container_3.txt && tail -f /dev/null"
+    networks:
+      - nino_cordova_2
+    volumes:
+      - nino_cordova_volumen:/data
+
+  nino_cordova_container_4:
+    image: alpine:latest
+    container_name: nino_cordova_container_4
+    command: sh -c "touch /data/archivo_container_4.txt && tail -f /dev/null"
+    networks:
+      - nino_cordova_3
+    volumes:
+      - nino_cordova_volumen:/data
+
+networks:
+  nino_cordova_1:
+    driver: bridge
+  nino_cordova_2:
+    driver: bridge
+  nino_cordova_3:
+    driver: bridge
+
+volumes:
+  nino_cordova_volumen:
